@@ -84,9 +84,10 @@ int bt_bas_set_battery_level(uint8_t level)
 {
 	int rc;
 
-	if (level > 100U) {
-		return -EINVAL;
-	}
+	/* Upstream rejects level > 100. ZMK peripherals encode a charging flag in
+	 * bit 7 of the byte (split-link-only; peripherals do not advertise to
+	 * hosts), so we accept any uint8_t value and forward it untouched.
+	 */
 
 	battery_level = level;
 
